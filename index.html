@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام إدارة مراقبات الامتحانات</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #f3f4f6;
+        }
+        .tab-active {
+            border-bottom: 4px solid #2563eb;
+            color: #2563eb;
+        }
+        .card-gradient {
+            background: linear-gradient(135deg, #ffffff 0%, #f9fafb 100%);
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <div class="max-w-4xl mx-auto">
+        <!-- Header -->
+        <header class="text-center mb-10">
+            <h1 class="text-3xl font-bold text-gray-800 mb-2">جدول مراقبات امتحان يوم الأحد</h1>
+            <p class="text-gray-600">تنظيم وتوزيع التدريسيين والمعيدين على القاعات</p>
+        </header>
+
+        <!-- Stats Overview -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+            <div class="bg-blue-600 text-white p-4 rounded-xl shadow-sm text-center">
+                <div class="text-sm opacity-80">التدريسيين</div>
+                <div class="text-2xl font-bold">4</div>
+            </div>
+            <div class="bg-emerald-600 text-white p-4 rounded-xl shadow-sm text-center">
+                <div class="text-sm opacity-80">المعيدين</div>
+                <div class="text-2xl font-bold">7</div>
+            </div>
+            <div class="bg-amber-500 text-white p-4 rounded-xl shadow-sm text-center">
+                <div class="text-sm opacity-80">الفترات</div>
+                <div class="text-2xl font-bold">3</div>
+            </div>
+            <div class="bg-indigo-600 text-white p-4 rounded-xl shadow-sm text-center">
+                <div class="text-sm opacity-80">القاعات</div>
+                <div class="text-2xl font-bold">3</div>
+            </div>
+        </div>
+
+        <!-- Tabs Navigation -->
+        <div class="flex flex-wrap justify-center gap-2 mb-6 border-b border-gray-200 bg-white rounded-t-xl">
+            <button onclick="showGroup('A3')" id="btn-A3" class="px-6 py-3 font-bold transition-all tab-active">الكروب A3</button>
+            <button onclick="showGroup('A1')" id="btn-A1" class="px-6 py-3 font-bold transition-all text-gray-500 hover:text-blue-600">الكروب A1</button>
+            <button onclick="showGroup('A2')" id="btn-A2" class="px-6 py-3 font-bold transition-all text-gray-500 hover:text-blue-600">الكروب A2</button>
+        </div>
+
+        <!-- Content Area -->
+        <div id="content" class="space-y-6">
+            <!-- Content will be injected by JS -->
+        </div>
+
+        <!-- Staff List Footer -->
+        <footer class="mt-12 bg-gray-800 text-white p-6 rounded-2xl">
+            <h2 class="text-xl font-bold mb-4 border-b border-gray-700 pb-2">قائمة الكادر الكلية</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <h3 class="text-amber-400 font-bold mb-2 text-sm uppercase tracking-wider">التدريسيين</h3>
+                    <ul class="list-disc list-inside space-y-1 text-gray-300">
+                        <li>د. محمد رضا</li>
+                        <li>د. محمود بدوي</li>
+                        <li>د. خلف</li>
+                        <li>أ. ساهر</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-emerald-400 font-bold mb-2 text-sm uppercase tracking-wider">المعيدين</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-gray-700 px-3 py-1 rounded-full text-xs">حسين جبار</span>
+                        <span class="bg-gray-700 px-3 py-1 rounded-full text-xs">محمد حامد</span>
+                        <span class="bg-gray-700 px-3 py-1 rounded-full text-xs">مصطفى تسار</span>
+                        <span class="bg-gray-700 px-3 py-1 rounded-full text-xs">عماد</span>
+                        <span class="bg-gray-700 px-3 py-1 rounded-full text-xs">إسماعيل</span>
+                        <span class="bg-gray-700 px-3 py-1 rounded-full text-xs">طيبة</span>
+                        <span class="bg-gray-700 px-3 py-1 rounded-full text-xs">عذراء</span>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        const scheduleData = {
+            'A3': {
+                time: '9:40 - 8:30',
+                sessions: [
+                    { وجبة: 'الأولى', قاعة: 'مجنون', مراقبون: ['د. محمد رضا', 'حسين جبار', 'طيبة'] },
+                    { وجبة: 'الثانية', قاعة: 'الرميلة', مراقبون: ['د. محمود بدوي', 'محمد حامد', 'عذراء'] }
+                ],
+                reserve: ['د. خلف', 'أ. ساهر', 'مصطفى تسار', 'عماد', 'إسماعيل']
+            },
+            'A1': {
+                time: '11:00 - 9:50',
+                sessions: [
+                    { وجبة: 'الأولى', قاعة: 'نهران عمر', مراقبون: ['د. خلف', 'مصطفى تسار', 'إسماعيل'] },
+                    { وجبة: 'الثانية', قاعة: 'مجنون', مراقبون: ['أ. ساهر', 'عماد', 'طيبة'] }
+                ],
+                reserve: ['د. محمد رضا', 'د. محمود بدوي', 'حسين جبار', 'محمد حامد', 'عذراء']
+            },
+            'A2': {
+                time: '12:15 - 11:10',
+                sessions: [
+                    { وجبة: 'الأولى', قاعة: 'الرميلة', مراقبون: ['د. محمد رضا', 'حسين جبار', 'محمد حامد'] },
+                    { وجبة: 'الثانية', قاعة: 'نهران عمر', مراقبون: ['د. محمود بدوي', 'عذراء', 'إسماعيل'] }
+                ],
+                reserve: ['د. خلف', 'أ. ساهر', 'مصطفى تسار', 'عماد', 'طيبة']
+            }
+        };
+
+        function showGroup(groupId) {
+            // Update Tab UI
+            ['A1', 'A2', 'A3'].forEach(id => {
+                document.getElementById('btn-' + id).classList.remove('tab-active');
+                document.getElementById('btn-' + id).classList.add('text-gray-500');
+            });
+            document.getElementById('btn-' + groupId).classList.add('tab-active');
+            document.getElementById('btn-' + groupId).classList.remove('text-gray-500');
+
+            const group = scheduleData[groupId];
+            let html = `
+                <div class="bg-white p-4 rounded-xl shadow-sm border-r-4 border-blue-500 flex justify-between items-center mb-6">
+                    <div>
+                        <span class="text-blue-600 font-bold block">وقت الامتحان</span>
+                        <span class="text-2xl font-bold">${group.time}</span>
+                    </div>
+                    <div class="bg-blue-50 px-4 py-2 rounded-lg text-blue-700 font-bold">
+                        الكروب ${groupId}
+                    </div>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-6">
+            `;
+
+            group.sessions.forEach(session => {
+                html += `
+                    <div class="card-gradient p-6 rounded-2xl border border-gray-100 shadow-md">
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="bg-indigo-100 text-indigo-700 px-3 py-1 rounded text-sm font-bold">الوجبة ${session.وجبة}</span>
+                            <span class="text-gray-400 text-sm">القاعة</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-4">${session.قاعة}</h3>
+                        <div class="space-y-3">
+                            <p class="text-xs text-gray-400 font-bold uppercase tracking-widest">المراقبون</p>
+                            ${session.مراقبون.map((name, index) => `
+                                <div class="flex items-center gap-3">
+                                    <div class="w-8 h-8 rounded-full ${index === 0 ? 'bg-amber-100 text-amber-600' : 'bg-emerald-100 text-emerald-600'} flex items-center justify-center font-bold text-xs">
+                                        ${index === 0 ? 'ت' : 'م'}
+                                    </div>
+                                    <span class="text-gray-700 font-medium">${name}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            });
+
+            html += `</div>
+                <div class="bg-gray-50 p-6 rounded-2xl border-2 border-dashed border-gray-200 mt-6">
+                    <p class="text-sm font-bold text-gray-500 mb-3">الأساتذة الاحتياط لهذه الفترة:</p>
+                    <div class="flex flex-wrap gap-2">
+                        ${group.reserve.map(name => `<span class="bg-white border border-gray-200 text-gray-600 px-3 py-1 rounded-lg text-sm">${name}</span>`).join('')}
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('content').innerHTML = html;
+        }
+
+        // Initial Show
+        window.onload = () => showGroup('A3');
+    </script>
+</body>
+</html>
+
